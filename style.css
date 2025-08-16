@@ -1,0 +1,375 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: aqua;
+}
+
+/* Super Container */
+#super {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.image-box {
+  position: absolute;   /* page ke top-left me fix hoga */
+  top: 20px;
+  left: 180px;
+  width: 300px;
+  height: 100px;
+}
+
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* image ko box ke hisaab se fit karega */
+  display: block;
+  border-radius: 5px;  /* 🔹 rounded corner */
+}
+
+/* 🔹 Responsive (Mobile ke liye chhota) */
+@media (max-width: 768px) {
+  .image-box {
+    width: 200px;
+    height: 80px;
+    top: 20px;
+    left: 20px;
+  }
+}
+
+
+
+
+.custom-box {
+  margin-top: 110px;   /* image-box ke niche 20px */
+  margin-left: auto;  /* image-box ke left se 20px */
+  margin-right: 300px;
+  width: 600px;
+  min-height: 500px;
+  background: #ffffff;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  padding: 20px;
+  padding-right: 29px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Time rows inside custom-box */
+.time-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.time-row .icon-img {
+  width: 150px;
+  height: 100px;
+  object-fit: cover;
+  margin-right: 15px;
+  border-radius: 5px;
+}
+
+.time-row .heading {
+  flex: 1;
+  font-size: 20px;
+  color: #4A90E2; /* heading color */
+  margin: 0 15px 0 0;
+}
+
+.time-row .dropdown {
+  padding: 8px 12px;
+  font-size: 16px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .custom-box {
+    width: 90%;            /* screen ke hisab se adjust hoga */
+    margin-top: 15px;
+    margin-left: 1px;     /* left se thoda gap rahega */
+    margin-right: 10px;    /* right se bhi gap de diya */
+    padding: 15px;
+    min-height: auto;
+  }
+
+  .time-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .time-row .heading {
+    margin: 10px 0;
+    font-size: 18px;
+  }
+
+  .time-row .dropdown {
+    width: 100%;
+    font-size: 14px;
+  }
+}
+
+
+/* Greeting Box */
+.greeting-box {
+  width: 100%;
+  max-width: 600px;
+  padding: 20px;
+  background-color: #ffeeba;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  margin-right: 295px;
+}
+.greeting-heading {
+  font-size: clamp(18px, 3vw, 28px);
+  color: #ff6f61;
+}
+.greeting-box:hover {
+  background-color: #ffdd99;
+  transform: translateY(-5px);
+  cursor: pointer;
+}
+
+.time-box {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+  background-color: #e0f7fa;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+
+  /* Position at top-left */
+  position: absolute;   /* Page ke upar le jaane ke liye */
+  top: 129px;            /* top se 20px gap */
+  left:1100px;          /* left se 150px gap */
+  
+  /* Remove any unnecessary margin */
+  margin: 0;
+}
+
+
+
+/* Each time unit */
+.time-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 15px;
+  background-color: #b2ebf2;
+  border-radius: 8px;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+/* Hover effect on unit */
+.time-unit:hover {
+  background-color: #81d4fa;
+  transform: translateY(-5px);
+  cursor: pointer;
+}
+
+/* Heading of each unit */
+.unit-heading {
+  font-size: clamp(14px, 2vw, 18px);
+  color: #00796b;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+/* Value of hour/minute/second */
+.unit-value {
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: bold;
+  color: #004d40;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .time-box {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .time-unit {
+    width: 100%;
+  }
+}
+
+.breakfast-box {
+  position: absolute;             /* time-box ke neeche rakhne ke liye */
+  top: calc(129px + 60px + 70px); /* time-box ke top (129px) + height of time-box (approx 60px) + 20px gap */
+  left: 1100px;                   /* same left as time-box */
+  width: 500px;                    /* ya jitna width chahiye */
+  background-color: #fff3e0;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: 0.3s;
+}
+
+/* Heading inside breakfast-box */
+.breakfast-heading {
+  font-size: clamp(18px, 4vw, 28px);
+  font-weight: bold;
+  color: #ff6f00;
+  margin: 0;
+}
+
+/* Hover effect */
+.breakfast-box:hover {
+  background-color: #ffe0b2;
+  transform: translateY(-3px);
+  transition: 0.3s;
+}
+
+
+
+/* Image Container */
+.image-container {
+  position: absolute; /* breakfast-box ke neeche align karne ke liye */
+  top: calc(129px + 60px + 20px + 150px + 20px); /* time-box top + time-box height + 20px gap + breakfast-box height (approx 150px) + 20px gap */
+  left: 1100px; /* same left as time-box and breakfast-box */
+  width: 700px; /* ya jitna width chahiye */
+  height: 500px; /* ya jitni height chahiye */
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #fff; /* background color */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Image inside container */
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.image-container:hover img {
+  transform: scale(1.05);
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 768px) {
+  .image-container {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 90%;
+    height: auto;
+    margin-top: 20px;
+  }
+}
+
+
+/* Alarm Box */
+.alarm-box {
+  width: 100%;
+  max-width: 300px;
+  padding: 20px;
+  background-color: #d1ecf1;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  margin-right: 630px;
+  margin-top: -150px
+}
+.alarm-box:hover {
+  background-color: #a1dbe8;
+  transform: translateY(-5px);
+}
+#setAlarmBtn {
+  padding: 10px 22px;
+  font-size: clamp(14px, 2vw, 18px);
+  background-color: #17a2b8;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: 0.3s;
+ 
+}
+#setAlarmBtn:hover {
+  background-color: #138496;
+}
+#setAlarmBtn:active {
+  transform: scale(0.98);
+}
+
+/* Alarm Heading Box */
+.alarm-heading-container {
+  width: 100%;
+  max-width: 300px;
+  padding: 15px;
+  background-color: #d1ecf1;
+  border-radius: 10px;
+  text-align: center;
+  transition: 0.3s;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  margin-top: 1px;
+  margin-right: 627px;
+}
+.alarm-heading1 {
+  font-size: clamp(18px, 3vw, 26px);
+  color: #0c5460;
+  font-weight: bold;
+}
+.alarm-heading-container:hover {
+  background-color: #a1dbe8;
+  transform: translateY(-5px);
+}
+
+/* All Times Box */
+.all-times-box {
+  width: 300px;
+  max-width: 700px;
+  padding: 20px;
+  background-color: #e0ffe0;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  
+}
+.all-times-heading {
+  font-size: clamp(12px, 2.5vw, 20px);
+  color: #2e7d32;
+  line-height: 1.5;
+}
+.all-times-box:hover {
+  background-color: #c0ffc0;
+  transform: translateY(-5px);
+}
+
+/* Media Queries for Smaller Screens */
+@media (max-width: 768px) {
+  .time-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .icon-img {
+    width: 60px;
+    height: 60px;
+  }
+  .dropdown {
+    width: 100%;
+  }
+}
